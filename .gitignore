@@ -11,5 +11,7 @@ quartus/*.sld_design_entry.sci
 quartus/*.rpt
 quartus/*.summary
 sim/work/
+sim/modelsim.ini
 sim/transcript
 sim/vsim.wlf
+transcript
