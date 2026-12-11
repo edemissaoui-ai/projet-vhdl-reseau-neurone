@@ -1,0 +1,57 @@
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CGXFC7C7F23C8
+set_global_assignment -name TOP_LEVEL_ENTITY top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name SDC_FILE mini_npu.sdc
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name VHDL_FILE rtl/npu_pkg.vhd
+set_global_assignment -name VHDL_FILE data/mnist_pkg.vhd
+set_global_assignment -name VHDL_FILE rtl/bias_data_pkg.vhd
+set_global_assignment -name VHDL_FILE rtl/rom_images_pkg.vhd
+set_global_assignment -name VHDL_FILE rtl/rom_weights_pkg.vhd
+set_global_assignment -name VHDL_FILE rtl/mul8.vhd
+set_global_assignment -name VHDL_FILE rtl/mac_unit.vhd
+set_global_assignment -name VHDL_FILE rtl/neural_core.vhd
+set_global_assignment -name VHDL_FILE rtl/argmax.vhd
+set_global_assignment -name VHDL_FILE rtl/controller_fsm.vhd
+set_global_assignment -name VHDL_FILE rtl/rom_images.vhd
+set_global_assignment -name VHDL_FILE rtl/rom_poids.vhd
+set_global_assignment -name VHDL_FILE rtl/mini_npu_core.vhd
+set_global_assignment -name VHDL_FILE rtl/top.vhd
+
+
+set_location_assignment PIN_L1 -to clk
+set_location_assignment PIN_R22 -to rst_n
+set_location_assignment PIN_R21 -to start_button
+set_location_assignment PIN_L22 -to switches[0]
+set_location_assignment PIN_L21 -to switches[1]
+set_location_assignment PIN_M22 -to switches[2]
+set_location_assignment PIN_V12 -to switches[3]
+set_location_assignment PIN_R20 -to busy_led
+set_location_assignment PIN_U22 -to done_led
+set_location_assignment PIN_J2 -to seg[6]
+set_location_assignment PIN_J1 -to seg[5]
+set_location_assignment PIN_H2 -to seg[4]
+set_location_assignment PIN_H1 -to seg[3]
+set_location_assignment PIN_F2 -to seg[2]
+set_location_assignment PIN_F1 -to seg[1]
+set_location_assignment PIN_E2 -to seg[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to start_button
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to busy_led
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to done_led
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[0]
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"

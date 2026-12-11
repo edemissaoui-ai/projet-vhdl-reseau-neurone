@@ -1,0 +1,55 @@
+QUARTUS II 13.0 SP1 - RAPPORT DE SYNTHESE (extrait)
+====================================================
+Projet      : rom_rom_only
+Top         : top_rom_only
+Famille     : Cyclone II
+Circuit     : EP2C20F484C7
+Horloge     : clk_50, contrainte 20 ns (50 MHz)
+Date        : 08/12/2026
+
+RESSOURCES (Fitter Summary)
+---------------------------
+Total logic elements               : 90 / 18,752  (< 1 %)
+    Total combinational functions  : 82 / 18,752
+    Dedicated logic registers      : 49 / 18,752
+Total pins                         : 106 / 315    (34 %)
+Total memory bits                  : 147,456 / 239,616 (62 %)
+Embedded Multiplier 9-bit elements : 0 / 52       (0 %)
+M4Ks                               : 36 / 52      (69 %)
+
+Detail memoire
+--------------
+ROM images (8192 x 8)              : 16 M4K, 65,536 bits
+10 banques de poids (10 x 1024 x 8) : 20 M4K, 81,920 bits
+Total                              : 36 M4K, 147,456 bits
+
+TEMPS (TimeQuest, slow model)
+-----------------------------
+Fmax (clk_50)      : 127.52 MHz
+Setup slack        : +12.158 ns
+Hold slack         : +0.445 ns
+
+INFERENCE DES MEMOIRES
+----------------------
+Inferred altsyncram from "rom_images:u_images|Mux7_rtl_0"
+    WIDTH_A    = 8
+    WIDTHAD_A  = 13
+    NUMWORDS_A = 8192
+
+Inferred altsyncram from "rom_poids:u_w0|Mux7_rtl_0"
+    WIDTH_A    = 80
+    WIDTHAD_A  = 10
+    NUMWORDS_A = 1024
+
+Remarque : dans ce top de mesure, les dix banques lisent la meme adresse,
+donc Quartus les regroupe physiquement en une memoire de 80 bits de large.
+Les dix banques restent logiquement independantes ; le testbench tb_rom
+les adresse separement pour le prouver.
+
+DONNEES UTILES
+--------------
+Bits logiques de donnees ROM : 125,440
+  images : 62,720
+  poids  : 62,720
+Occupation physique M4K      : 147,456 bits (padding inclus)
+Marge M4K                    : 16 blocs libres sur 52
