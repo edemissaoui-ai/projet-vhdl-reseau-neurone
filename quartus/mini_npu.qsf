@@ -1,25 +1,26 @@
-set_global_assignment -name FAMILY "Cyclone V"
-set_global_assignment -name DEVICE 5CGXFC7C7F23C8
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C20F484C7
 set_global_assignment -name TOP_LEVEL_ENTITY top
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name SDC_FILE mini_npu.sdc
 set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
-set_global_assignment -name VHDL_FILE rtl/npu_pkg.vhd
-set_global_assignment -name VHDL_FILE data/mnist_pkg.vhd
-set_global_assignment -name VHDL_FILE rtl/bias_data_pkg.vhd
-set_global_assignment -name VHDL_FILE rtl/rom_images_pkg.vhd
-set_global_assignment -name VHDL_FILE rtl/rom_weights_pkg.vhd
-set_global_assignment -name VHDL_FILE rtl/mul8.vhd
-set_global_assignment -name VHDL_FILE rtl/mac_unit.vhd
-set_global_assignment -name VHDL_FILE rtl/neural_core.vhd
-set_global_assignment -name VHDL_FILE rtl/argmax.vhd
-set_global_assignment -name VHDL_FILE rtl/controller_fsm.vhd
-set_global_assignment -name VHDL_FILE rtl/rom_images.vhd
-set_global_assignment -name VHDL_FILE rtl/rom_poids.vhd
-set_global_assignment -name VHDL_FILE rtl/mini_npu_core.vhd
-set_global_assignment -name VHDL_FILE rtl/top.vhd
+# Compilation order follows VHDL package/entity dependencies.
+set_global_assignment -name VHDL_FILE ../rtl/pkg/npu_pkg.vhd
+set_global_assignment -name VHDL_FILE ../rtl_generated/mnist_pkg.vhd
+set_global_assignment -name VHDL_FILE ../rtl/pkg/bias_data_pkg.vhd
+set_global_assignment -name VHDL_FILE ../rtl_generated/rom_images_pkg.vhd
+set_global_assignment -name VHDL_FILE ../rtl_generated/rom_weights_pkg.vhd
+set_global_assignment -name VHDL_FILE ../rtl/compute/mul8.vhd
+set_global_assignment -name VHDL_FILE ../rtl/compute/mac_unit.vhd
+set_global_assignment -name VHDL_FILE ../rtl/compute/neural_core.vhd
+set_global_assignment -name VHDL_FILE ../rtl/compute/argmax.vhd
+set_global_assignment -name VHDL_FILE ../rtl/control/controller_fsm.vhd
+set_global_assignment -name VHDL_FILE ../rtl/mem/rom_images.vhd
+set_global_assignment -name VHDL_FILE ../rtl/mem/rom_poids.vhd
+set_global_assignment -name VHDL_FILE ../rtl/top/mini_npu_core.vhd
+set_global_assignment -name VHDL_FILE ../rtl/top/top.vhd
 
-
+# À VÉRIFIER avec le manuel de la carte
 set_location_assignment PIN_L1 -to clk
 set_location_assignment PIN_R22 -to rst_n
 set_location_assignment PIN_R21 -to start_button
@@ -53,5 +54,4 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[2]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[1]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[0]
 
-set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
 set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
