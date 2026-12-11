@@ -88,9 +88,13 @@ def format_entries(values, start=0, per_line=12, indent="    "):
         f'{index} => x"{int(value) & 0xFF:02X}"'
         for index, value in enumerate(values, start=start)
     ]
-    return [
+    lines = [
         indent + ", ".join(entries[offset:offset + per_line])
         for offset in range(0, len(entries), per_line)
+    ]
+    return [
+        line + ("," if index < len(lines) - 1 else "")
+        for index, line in enumerate(lines)
     ]
 
 
