@@ -1,21 +1,27 @@
-import re, ast, numpy as np
+import re, ast
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "generated"
 
 def read_mif(path):
-    v = [int(m.group(2), 16) for l in open(path)
+    v = [int(m.group(2), 16) for l in path.open()
          if (m := re.match(r'\s*(\d+)\s*:\s*([0-9A-Fa-f]+);', l))]
     return np.array([x - 256 if x > 127 else x for x in v], dtype=np.int64)
 
-W = np.stack([read_mif(f"out/w{j}.mif") for j in range(10)])          # (10,784) signé
-img_raw = np.array([int(m.group(2), 16) for l in open("out/images.mif")
+W = np.stack([read_mif(OUT / f"w{j}.mif") for j in range(10)])          # (10,784) signé
+img_raw = np.array([int(m.group(2), 16) for l in (OUT / "images.mif").open()
                     if (m := re.match(r'\s*(\d+)\s*:\s*([0-9A-Fa-f]+);', l))], dtype=np.int64)
 imgs = img_raw.reshape(10, 784)                                        # non signé 0..255
-b = np.array([int(x) for x in open("out/biases_int32.txt").read().split()], dtype=np.int64)
+b = np.array([int(x) for x in (OUT / "biases_int32.txt").read_text().split()], dtype=np.int64)
 
 assert W.shape == (10, 784) and W.min() >= -128 and W.max() <= 127
-assert np.array_equal(W, np.load("out/weights_int8.npy").astype(np.int64))
+assert np.array_equal(W, np.load(OUT / "weights_int8.npy").astype(np.int64))
 assert imgs.min() >= 0 and imgs.max() <= 255 and len(b) == 10
 
-gold = open("out/golden_results.txt").read().split("image ")[1:]
+gold = (OUT / "golden_results.txt").read_text().split("image ")[1:]
 ok = 0
 for n, blk in enumerate(gold):
     sums = ast.literal_eval(re.search(r"sommes_avant_biais = (\[.*?\])", blk).group(1))

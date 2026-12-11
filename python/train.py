@@ -1,11 +1,17 @@
+from pathlib import Path
+
 import numpy as np, torch, torchvision
 
 torch.manual_seed(0)
 np.random.seed(0)
 
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+MODEL_PATH = ROOT / "model" / "weights_float.npz"
+
 #charger mnist
-tr = torchvision.datasets.MNIST('./data', train=True,  download=True)
-te = torchvision.datasets.MNIST('./data', train=False, download=True)
+tr = torchvision.datasets.MNIST(str(DATA_DIR), train=True, download=True)
+te = torchvision.datasets.MNIST(str(DATA_DIR), train=False, download=True)
 Xtr = tr.data.numpy().reshape(-1, 784)      # (60000,784) uint8, ligne par ligne
 ytr = tr.targets.numpy()
 Xte = te.data.numpy().reshape(-1, 784)      # (10000,784) uint8
@@ -33,5 +39,5 @@ for epoch in range(10):
 
 W = model.weight.detach().numpy().astype(np.float64)   # (10,784)
 b = model.bias.detach().numpy().astype(np.float64)     # (10,)
-np.savez("weights_float.npz", W=W, b=b)
+np.savez(MODEL_PATH, W=W, b=b)
 print("Précision test float : %.2f%%" % (acc*100))

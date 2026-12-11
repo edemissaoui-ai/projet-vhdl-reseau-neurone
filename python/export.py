@@ -1,13 +1,20 @@
-import os, numpy as np, torchvision
+from pathlib import Path
 
-OUT = "out"
-os.makedirs(OUT, exist_ok=True)
+import numpy as np, torchvision
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+MODEL_PATH = ROOT / "model" / "weights_float.npz"
+OUT = ROOT / "generated"
+RTL_GENERATED = ROOT / "rtl_generated"
+OUT.mkdir(parents=True, exist_ok=True)
+RTL_GENERATED.mkdir(parents=True, exist_ok=True)
 
 # --- Données ---
-te = torchvision.datasets.MNIST('./data', train=False, download=True)
+te = torchvision.datasets.MNIST(str(DATA_DIR), train=False, download=True)
 Xte = te.data.numpy().reshape(-1, 784).astype(np.uint8)
 yte = te.targets.numpy()
-d = np.load("weights_float.npz"); W, b = d["W"], d["b"]
+d = np.load(MODEL_PATH); W, b = d["W"], d["b"]
 
 # --- Quantification : UNE seule échelle pour les 10 neurones ---
 s = np.abs(W).max() / 127.0
@@ -68,7 +75,7 @@ def vhdl_arr(vals):
     lines = [", ".join(items[i:i+16]) for i in range(0, len(items), 16)]
     return "(\n    " + ",\n    ".join(lines) + ")"
 
-with open(f"{OUT}/mnist_pkg.vhd", "w") as f:
+with open(RTL_GENERATED / "mnist_pkg.vhd", "w") as f:
     f.write("library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\n")
     f.write("package mnist_pkg is\n")
     f.write("  type weight_rom_t is array (0 to 783)  of std_logic_vector(7 downto 0);\n")
