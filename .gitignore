@@ -1,0 +1,15 @@
+data/MNIST/
+__pycache__/
+*.pyc
+.venv/
+quartus/db/
+quartus/incremental_db/
+quartus/output_files/
+quartus/*.db_info
+quartus/*.qws
+quartus/*.sld_design_entry.sci
+quartus/*.rpt
+quartus/*.summary
+sim/work/
+sim/transcript
+sim/vsim.wlf
